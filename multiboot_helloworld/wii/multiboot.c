@@ -84,7 +84,7 @@ main(int argc, char *argv[])
 		errx(1, "failed to read rom");
 	}
 	for (int i = 0; i < device_count; i++) {
-		fd[i] = open(devices[i], O_RDWR);
+		fd[i] = open(devices[i], O_RDONLY);
 		if (fd[i] == -1) {
 			errx(1, "cant open device %s", devices[i]);
 		}

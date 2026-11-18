@@ -40,6 +40,7 @@
 #define SSWAP64(s, n)	((s)->n = BSWAP64((s)->n))
 
 #define CMD_READY	111
+#define CMD_REBOOT	222
 
 #define CMD_STATVFS	0x0010
 #define CMD_READDIR	0x0011

@@ -91,7 +91,7 @@ main(int argc, char *argv[])
 	}
 	printf("now here\n");
 
-	ctx.fd = open("/dev/gcport0", O_RDWR);
+	ctx.fd = open("/dev/gcport0", O_RDONLY);
 	ctx.delay = DELAY;
 	if (ctx.fd == -1) {
 		errx(1, "can't open gcport device");

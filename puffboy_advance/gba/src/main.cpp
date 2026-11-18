@@ -584,6 +584,15 @@ send_response:
 }
 
 static void
+handle_reboot()
+{
+	REG_IME = 0;
+	__asm__ volatile (
+		"swi 0x26 \n\t"
+	);
+}
+
+static void
 entry_reclaim(struct entry *ent)
 {
 	int i;
@@ -750,6 +759,9 @@ int main()
 			case CMD_SETSIZE:
 				handle_setsize_request();
 				break;
+			case CMD_REBOOT:
+				handle_reboot();
+				break;
 			default:
 				break;
 			}
@@ -762,8 +774,8 @@ int main()
 			tte_set_pos(0, 0);
 			//tte_write("Waiting for messages\n");
 		}
-		VBlankIntrWait();
 		*/
+		//VBlankIntrWait();
 	}
 	return 0;
 }
