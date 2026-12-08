@@ -93,7 +93,7 @@ GBA off, no cartridge, DOL-011 plugged into the GBA and into Wii port 4.
 .It
 On the Wii, load the Game Boy code with the repository's multiboot tool
 .Pq Pa multiboot_helloworld/wii :
-.Dl ./multiboot -d /dev/gcport3 -g gbc-dumper/gba/gba_mb.gba
+.Dl ./multiboot -d /dev/gcport3 -g ../../gbc-dumper/gba/gba_mb.gba
 .It
 On the GBA menu press A.
 The screen turns blue.
@@ -123,10 +123,13 @@ Press A or B on the GBC, then run
 on the Wii.
 .El
 .Pp
-To dump another cartridge on a GBC, start
-.Pa gbc_dumper.gbc ,
-swap the flash cart for the cartridge while the screen is yellow, then
-press A or B.
+As built, this dumps the flash cart itself
+(title
+.Dq GBCDUMPER ,
+32 KB),
+which makes a good link test.
+Swapping in another cartridge while the screen is yellow has not been
+tested.
 .Ss Output
 .Bd -literal -offset indent
 $ ./dump

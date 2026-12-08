@@ -6,7 +6,7 @@
 #   copy the payload image $8200 -> WRAM $C000; jp $C000.
 # gb_pay (WRAM): LCD on, green; then the dumper loop (see below).
 #
-# Link: the gbc_mbresp / gbc_everdrive build 18 responder. Each data bit is
+# Link: the webcam/gbc_mbresp joybus responder. Each data bit is
 # a group of 4 serial tokens "1 d d 1", placed by timed SC writes; the Wii
 # decodes group nibbles 1111 = 1, 1001 = 0.
 #
