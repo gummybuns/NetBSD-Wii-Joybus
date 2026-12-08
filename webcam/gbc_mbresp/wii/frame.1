@@ -1,0 +1,216 @@
+.Dd December 8, 2026
+.Dt FRAME 1
+.Os
+.Sh NAME
+.Nm frame
+.Nd receive pictures from a Game Boy Camera over joybus
+.Sh SYNOPSIS
+.Nm
+.Op Fl q
+.Op Fl d Ar device
+.Op Fl o Ar file
+.Op Fl r Ar directory
+.Op Fl s Ar seconds
+.Op Fl y Ar file
+.Sh DESCRIPTION
+.Nm
+receives pictures from a Game Boy Camera in a Game Boy Color running
+.Pa gbc_webcam.gbc ,
+connected to a GameCube controller port of the Wii.
+.Pp
+Each picture is 128 x 112 pixels in 4 shades of grey, sent in 125 chunks of
+29 bytes, one per 128-byte joybus reply.
+A new picture arrives about every 1.1 seconds.
+Chunks that are missed keep the data of the previous picture.
+.Pp
+Each finished picture is drawn as text in the terminal, written to a PGM
+file, and optionally recorded or streamed.
+A status line follows each picture: chunks received, time taken, the
+camera's exposure and Vref, the share of polls that carried data, and how
+many pixels have each shade.
+.Pp
+The options are as follows:
+.Bl -tag -width indent
+.It Fl d Ar device
+The controller port the Game Boy is connected to.
+Defaults to
+.Pa /dev/gcport3 .
+.It Fl o Ar file
+Write the latest picture to
+.Ar file .
+Defaults to
+.Pa cam.pgm .
+.It Fl q
+Do not draw the picture in the terminal.
+.It Fl r Ar directory
+Record: also write every picture as
+.Ar directory Ns Pa /frame_ Ns Ar NNNNN Ns Pa .pgm
+and list them, with how long each was shown, in
+.Ar directory Ns Pa /frames.ffconcat .
+The directory is created if needed.
+On exit,
+.Nm
+prints the
+.Xr ffmpeg 1
+command that turns the recording into a video; see
+.Sx EXAMPLES .
+.It Fl s Ar seconds
+Stop after
+.Ar seconds .
+Defaults to 0, run until interrupted.
+.It Fl y Ar file
+Stream every picture to
+.Ar file
+as YUV4MPEG video (128 x 112, grey).
+With
+.Ar file
+.Ql - ,
+the video goes to standard output, the status lines go to standard error,
+and the terminal picture is off.
+.El
+.Pp
+Interrupt
+.Pq Ql ^C
+stops
+.Nm
+cleanly: the recording list is completed before it exits.
+.Sh HARDWARE
+GBC with a flash cart (an EverDrive), MGB-008 link cable, GameCube-GBA link
+cable adapter, DOL-011, Wii port 4, and the Game Boy Camera.
+The MGB-010 cable does not work with the adapter.
+.Pp
+A GBA or GBA SP cannot be used: inserting the Game Boy Camera resets it.
+A Game Boy Color keeps running, which is what lets the flash cart be
+swapped for the camera.
+.Sh GAME BOY COLOR CONTROLS
+.Bl -tag -width "left / right" -compact
+.It up / down
+Exposure longer / shorter (brighter / darker).
+.It left / right
+Vref lower / higher (contrast and brightness of the shades).
+.It SELECT
+Preview: start streaming.
+Streaming: hold until the border turns blue to go back to preview.
+.El
+.Pp
+A tap is one step; holding a direction repeats.
+.Sh SCREEN
+.Bl -tag -width "green border" -compact
+.It blinking blue
+Waiting for the flash cart to be swapped for the camera.
+.It blue border
+Preview: the camera picture on the GBC screen, about 6 per second.
+Nothing is sent to the Wii.
+.It green border
+Streaming to the Wii; the GBC screen updates once per picture sent.
+.El
+.Sh EXAMPLES
+.Ss Start the camera
+.Bl -enum
+.It
+Connect GBC, MGB-008, link cable adapter, DOL-011 and Wii port 4.
+.It
+Start
+.Pa gbc_webcam.gbc
+from the flash cart.
+The screen blinks blue.
+.It
+Take out the flash cart and insert the Game Boy Camera.
+It keeps blinking blue.
+.It
+Press A.
+The preview appears with a blue border.
+Frame the shot and set exposure and Vref with the D-pad.
+.It
+Press SELECT.
+The border turns green.
+.El
+.Ss Watch in the terminal
+.Dl ./frame
+.Ss Record a video
+.Dl ./frame -r rec1
+.Pp
+Stop with
+.Ql ^C ,
+copy
+.Pa rec1
+to a computer with
+.Xr ffmpeg 1 ,
+and run
+.Bd -literal -offset indent
+ffmpeg -f concat -i rec1/frames.ffconcat -fps_mode vfr \e
+    -vf scale=512:448:flags=neighbor -pix_fmt yuv420p out.mp4
+.Ed
+.Pp
+The video plays at the real speed, enlarged four times with sharp pixels.
+Older
+.Xr ffmpeg 1
+versions use
+.Fl vsync Cm vfr
+instead of
+.Fl fps_mode Cm vfr .
+.Ss Live on a Linux PC
+Start the receiver on the PC first.
+To watch in a window:
+.Bd -literal -offset indent
+nc -l 5000 | ffplay -fflags nobuffer -f yuv4mpegpipe \e
+    -vf scale=512:448:flags=neighbor -i -
+.Ed
+.Pp
+Or as a webcam that other programs can choose
+.Pq Dq Game Boy Camera ,
+once per boot:
+.Bd -literal -offset indent
+sudo modprobe v4l2loopback video_nr=10 \e
+    card_label="Game Boy Camera" exclusive_caps=1
+.Ed
+.Pp
+then
+.Bd -literal -offset indent
+nc -l 5000 | ffmpeg -use_wallclock_as_timestamps 1 \e
+    -f yuv4mpegpipe -i - -vf "fps=15,scale=512:448:flags=neighbor" \e
+    -pix_fmt yuv420p -f v4l2 /dev/video10
+.Ed
+.Pp
+Then, on the Wii:
+.Dl ./frame -y - | nc pc-address 5000
+.Pp
+The PC's
+.Ql nc -l
+accepts one connection; restart it before connecting again.
+.Pp
+If
+.Xr npf 7
+is enabled on the Wii, it must allow the outgoing connection, for example
+in
+.Pa /etc/npf.conf :
+.Bd -literal -offset indent
+$stream_pc = pc-address
+
+group default {
+	...
+	pass stateful out on $wired_if proto tcp \e
+	    from $wii_addr to $stream_pc port 5000
+}
+.Ed
+.Pp
+Load it with
+.Ql npfctl reload .
+Without such a rule,
+.Xr nc 1
+fails with
+.Dq Network is unreachable .
+.Sh FILES
+.Bl -tag -width "/dev/gcport3" -compact
+.It Pa /dev/gcport3
+default controller port (port 4)
+.It Pa cam.pgm
+default file for the latest picture
+.El
+.Sh SEE ALSO
+.Xr dump 1 ,
+.Xr nc 1 ,
+.Xr npf.conf 5 ,
+.Xr npfctl 8
+.Sh BUGS
+About one picture per second: the joybus link carries about 5 KB/s.

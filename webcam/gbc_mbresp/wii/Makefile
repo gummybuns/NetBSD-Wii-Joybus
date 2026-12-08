@@ -1,6 +1,5 @@
 PROG=	frame
 SRCS=	frame.c
-MKMAN=	no
 
 CPPFLAGS+=	-D_KERNTYPES -g
 LDADD+=		-lc

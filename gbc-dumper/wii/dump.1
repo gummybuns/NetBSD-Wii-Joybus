@@ -1,0 +1,159 @@
+.Dd December 8, 2026
+.Dt DUMP 1
+.Os
+.Sh NAME
+.Nm dump
+.Nd dump Game Boy and Game Boy Color cartridges and saves over joybus
+.Sh SYNOPSIS
+.Nm
+.Op Fl p
+.Op Fl d Ar device
+.Op Fl o Ar file
+.Sh DESCRIPTION
+.Nm
+receives a Game Boy or Game Boy Color cartridge ROM, or its save, from a
+Game Boy connected to a GameCube controller port of the Wii, and writes it
+to a file.
+The Game Boy side is either a GBA (or GBA SP) that the Wii multiboots and
+that switches itself to GBC mode, or a real Game Boy Color running
+.Pa gbc_dumper.gbc
+from a flash cart.
+.Pp
+The Game Boy answers each joybus identify command with a 128-byte reply
+carrying 28 bytes of the cartridge, and
+.Nm
+times the pause before its next command to ask for the same chunk again,
+the next one, or the previous one.
+Transfers run at about 2.6 KB/s; a 2 MB cartridge takes about 13 minutes.
+.Pp
+The ROM size is taken from header byte $0148, and the header and global
+checksums are checked at the end.
+ROMs are written as
+.Ar title Ns Pa .gb
+or
+.Ar title Ns Pa .gbc ;
+saves as
+.Ar title Ns Pa .sav .
+.Pp
+The options are as follows:
+.Bl -tag -width indent
+.It Fl d Ar device
+The controller port the Game Boy is connected to.
+Defaults to
+.Pa /dev/gcport3 .
+.It Fl o Ar file
+Write to
+.Ar file
+instead of the name taken from the cartridge title.
+.It Fl p
+Debugging, for the line capture only: before receiving, send the
+command $40 03 00 every 2 ms for 20 seconds, so the capture records it.
+.El
+.Sh HARDWARE
+.Bl -tag -width indent
+.It GBA or GBA SP
+The DOL-011 GameCube-GBA cable plugged straight into the GBA, which has no
+cartridge in it at power-on.
+.It Game Boy Color
+GBC, MGB-008 link cable, GameCube-GBA link cable adapter, DOL-011, Wii.
+The MGB-010 cable does not work with the adapter.
+.El
+.Sh SUPPORTED CARTRIDGES
+ROM only, MBC1 (including the bank $20/$40/$60 quirk), MBC2, MBC3, MBC5,
+MBC7 and the Game Boy Camera.
+.Pp
+Saves: MBC1, MBC3 and MBC5 RAM, MBC2 (512 4-bit values), MBC7 EEPROM and
+Game Boy Camera RAM.
+For MBC3 cartridges with a clock, the 48-byte clock footer that VBA-M, BGB
+and mGBA read is appended.
+The dumper only reads; it never writes to the save.
+.Sh SCREEN COLOURS
+.Bl -tag -width "magenta" -compact
+.It blue
+GBA in GBC mode, waiting for a cartridge to be inserted.
+.It yellow
+Ready: press A for a ROM dump or B for a save dump.
+.It green
+Sending the ROM.
+.It magenta
+Sending the save.
+.It cyan
+Line capture (SELECT on the yellow screen), a debugging aid.
+.El
+.Pp
+About 3 seconds after
+.Nm
+stops asking, the Game Boy goes back to yellow, so the other kind of dump
+can follow without re-inserting the cartridge.
+.Sh EXAMPLES
+.Ss With a GBA
+.Bl -enum
+.It
+GBA off, no cartridge, DOL-011 plugged into the GBA and into Wii port 4.
+.It
+On the Wii, load the Game Boy code with the repository's multiboot tool
+.Pq Pa multiboot_helloworld/wii :
+.Dl ./multiboot -d /dev/gcport3 -g gbc-dumper/gba/gba_mb.gba
+.It
+On the GBA menu press A.
+The screen turns blue.
+.It
+Insert the cartridge.
+After about a second the screen turns yellow.
+.It
+Press A (ROM, green) or B (save, magenta), then on the Wii run
+.Dl ./dump
+.El
+.Pp
+Some cartridges (Super Mario Land 2, Wario Land, the Game Boy Camera) reset
+a GBA when they are inserted; the GBC boot logo appears instead of yellow.
+Use a Game Boy Color for those.
+.Ss With a Game Boy Color
+.Bl -enum
+.It
+Connect GBC, MGB-008, link cable adapter, DOL-011 and Wii port 4.
+.It
+Start
+.Pa gbc_dumper.gbc
+from the flash cart.
+The screen turns yellow; the cartridge dumped is the one in the slot.
+.It
+Press A or B on the GBC, then run
+.Nm
+on the Wii.
+.El
+.Pp
+To dump another cartridge on a GBC, start
+.Pa gbc_dumper.gbc ,
+swap the flash cart for the cartridge while the screen is yellow, then
+press A or B.
+.Ss Output
+.Bd -literal -offset indent
+$ ./dump
+title "POKEMON_SLV", cart type $10, ROM 2048 KB
+  10 s:   26.8 / 2048 KB, 2.68 KB/s, good ... of ... polls, back 0
+  ...
+done: 2048 KB in 763.0 s
+header checksum OK (...), global checksum OK (...)
+wrote pokemon_slv.gbc
+.Ed
+.Pp
+Until the Game Boy answers,
+.Nm
+prints once a second how many polls it sent and whether any replies
+carried data.
+Saves have no checksum: dump twice and compare with
+.Xr cmp 1 .
+.Sh FILES
+.Bl -tag -width "/dev/gcport3" -compact
+.It Pa /dev/gcport3
+default controller port (port 4)
+.El
+.Sh SEE ALSO
+.Xr cmp 1 ,
+.Xr frame 1
+.Sh BUGS
+Cartridges that reset the console when inserted cannot be dumped with a
+GBA or GBA SP.
+.Pp
+MBC7 and MBC2 save support is the least tested.

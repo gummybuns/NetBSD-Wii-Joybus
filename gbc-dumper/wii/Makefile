@@ -1,6 +1,5 @@
 PROG=	dump
 SRCS=	dump.c
-MKMAN=	no
 
 CPPFLAGS+=	-D_KERNTYPES -g
 LDADD+=		-lc
