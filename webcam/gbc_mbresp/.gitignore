@@ -1,0 +1,6 @@
+# build output / generated
+*.gbc
+*.lst
+*.pgm
+gba/source/gb_code.h
+__pycache__/
