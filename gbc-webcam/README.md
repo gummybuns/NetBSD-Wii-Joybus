@@ -1,4 +1,4 @@
-# Game Boy Camera webcam (gbc_mbresp)
+# gbc-webcam: Game Boy Camera webcam
 
 Streams pictures from a Game Boy Camera in a real Game Boy Color to the
 Wii over joybus, about one picture (128 x 112, 4 greys) per second. On the
@@ -7,14 +7,15 @@ video, or streams them to a Linux PC as a live feed or virtual webcam.
 
 Hardware: a flash cart, the MGB-008 link cable, a third-party
 GameCube-GBA link cable adapter, and the DOL-011 cable (details below).
-The camera ROM and its saved photos are never written to. `man ./wii/frame.1` has the same
-instructions as a man page.
+The camera ROM and its saved photos are never written to.
+`man ./wii/frame.1` has the same instructions as a man page.
 
 ## What you need
 
 - Game Boy Color with a flash cart (EverDrive) and the Game Boy Camera.
 - GBC -> MGB-008 link cable -> [GameCube-GBA link cable adapter](https://lectronz.com/products/gamecube-game-boy-advance-link-cable-adapter) -> DOL-011
-  -> Wii port 1 (another port: `frame -d /dev/gcport1`-`3`). (The MGB-010 cable does not work with the adapter.)
+  -> Wii port 1 (another port: `frame -d /dev/gcport1`-`3`). The MGB-010
+  cable does not work with the adapter.
 - A GBA or GBA SP can't be used: inserting the camera resets it.
 
 ## Build

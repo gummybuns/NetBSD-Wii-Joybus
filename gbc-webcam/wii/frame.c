@@ -1,5 +1,5 @@
 /*
- * gbc_mbresp - Wii side frame receiver (v3: GB Camera)
+ * gbc-webcam - Wii side frame receiver
  *
  * v7: sends identify asking for 128 reply bytes = 256 groups "1 d d 1" =
  * 32 data bytes: frame, chunk, 29 data bytes, 8-bit sum of the first 31.
@@ -40,7 +40,7 @@
 #include <time.h>
 #include <unistd.h>
 
-#include "../../../wiishared/lib/gcport_ioctl.h"
+#include "../../wiishared/lib/gcport_ioctl.h"
 
 #define DEFAULT_DEV	"/dev/gcport0"
 #define DELAY		50

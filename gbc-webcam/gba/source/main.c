@@ -1,5 +1,5 @@
 /*
- * gbc_mbresp - GBA side
+ * gbc-webcam - GBA side
  *
  * The gbc_everdrive build 18 responder, reached by multiboot instead of a
  * real boot: after the software switch to GBC mode (normal speed only),

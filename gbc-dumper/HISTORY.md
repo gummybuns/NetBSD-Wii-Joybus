@@ -215,3 +215,19 @@ from (this ROM: title "GBCDUMPER", 32 KB) and both checksums must be OK.
 over GBC -> MGB-008 -> link adapter -> DOL-011 -> Wii. (A first try on the
 same chain gave nothing; a loose connection.) The GBA SP also dumps through
 that chain. The MGB-010 does not work with the adapter.
+
+## Results after v5 (2026-12-08)
+
+- Real GBC: `gbc_dumper.gbc` dumps itself correctly (both checksums OK)
+  over the MGB-008 chain. The GBA SP also dumps through that chain.
+- Save dump: Pokemon Red (MBC3+RAM+battery, 32 KB) - the game's own save
+  checksum is correct and the save loads in VisualBoyAdvance (CONTINUE,
+  same as on the cart). VBA 1.8 (SDL) reads battery saves from `~/.vba/`,
+  not the ROM's folder.
+- Real GBC hot-swap: Pac-Man (MBC1, 64 KB) swapped in on the yellow
+  screen dumps correctly and runs in VisualBoyAdvance.
+- Super Mario Land 2 and Wario Land reset a real GBC on insertion too;
+  the GB Camera does not.
+- Defaults changed: `/dev/gcport0`, opened read-only (no root needed).
+- Tested on the GBA SP (2026-12-07): Tetris 11.9 s, Pokemon Silver 763 s
+  (two dumps identical), Kirby Tilt 'n' Tumble 378 s.

@@ -92,39 +92,26 @@ Speed is about 2.7 KB/s: 32 KB in ~12 s, 1 MB in ~6.5 min, 2 MB in ~13 min.
 
 Save support for MBC2 and MBC7 is the least tested.
 
-## Tested carts (ROM dumps)
-
-GBA SP, 2026-12-07:
+## Tested carts
 
 | Cart | Mapper / size | Result |
 |---|---|---|
-| Tetris | ROM only ($00), 32 KB | OK, 11.9 s |
-| Pac-Man | MBC1, 64 KB | OK |
-| Pokemon Silver | MBC3+RTC+battery, 2 MB | OK, 763 s; two dumps identical |
-| Pokemon Red | MBC3+battery, 1 MB | OK |
-| Donkey Kong Land 2 | MBC1+RAM+battery ($03), 512 KB | OK |
-| Game & Watch Gallery 2 | MBC5+RAM+battery ($1B), 1 MB | OK |
-| Kirby Tilt 'n' Tumble | MBC7 + sensor + EEPROM ($22), 1 MB | OK, 378 s |
-| Super Mario Land 2 | MBC1+battery, 512 KB | console reboots on insertion (GBC too) |
-| Wario Land | MBC1+battery, 512 KB | console reboots on insertion (GBC too) |
-| GB Camera | MAC-GBD, 1 MB | GBA reboots on insertion; a GBC doesn't |
-
-Real GBC, 2026-12-08: `gbc_dumper.gbc` dumps itself correctly (both
-checksums OK) over the MGB-008 chain. The GBA SP also dumps through that
-chain.
-
-Save dump, 2026-12-08: Pokemon Red (MBC3+RAM+battery, 32 KB) - the game's
-own save checksum is correct and the save loads in VisualBoyAdvance
-(CONTINUE, same as on the cart).
-
-Real GBC, 2026-12-08: Pac-Man (MBC1, 64 KB), hot-swapped in on the yellow
-screen, dumps correctly and runs in VisualBoyAdvance.
+| Tetris | ROM only, 32 KB | ROM OK |
+| Pac-Man | MBC1, 64 KB | ROM OK (GBA SP, and on a GBC by hot-swap) |
+| Pokemon Silver | MBC3+RTC+battery, 2 MB | ROM OK |
+| Pokemon Red | MBC3+battery, 1 MB | ROM OK; save loads in VisualBoyAdvance |
+| Donkey Kong Land 2 | MBC1+RAM+battery, 512 KB | ROM OK |
+| Game & Watch Gallery 2 | MBC5+RAM+battery, 1 MB | ROM OK |
+| Kirby Tilt 'n' Tumble | MBC7 + sensor + EEPROM, 1 MB | ROM OK |
+| Super Mario Land 2 | MBC1+battery, 512 KB | resets the console on insertion (GBA and GBC) |
+| Wario Land | MBC1+battery, 512 KB | resets the console on insertion (GBA and GBC) |
+| GB Camera | MAC-GBD, 1 MB | resets a GBA; a GBC keeps running |
 
 ## How it works
 
 The Game Boy answers the Wii's joybus identify command with a 128-byte
 reply that the Wii's SI hardware accepts, made from timed serial-port
-writes (see `webcam/gbc_mbresp`). Each reply carries a 32-byte packet:
+writes (see `gbc-webcam`). Each reply carries a 32-byte packet:
 chunk number, 28 bytes of the cart, and a checksum. The Wii steers the
 transfer by how long it pauses before its next command: no pause = send
 the same chunk again, ~2.5 ms = the next chunk, ~7 ms = the previous one.

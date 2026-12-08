@@ -1,4 +1,5 @@
-# gbc_mbresp: the build 18 responder (gbc_everdrive), multibooted.
+# gbc-webcam (formerly gbc_mbresp, "multiboot responder"): the build 18
+# responder (gbc_everdrive), multibooted.
 #
 # gb_boot ($8000, LCD off): palette, copy the stub to HRAM, LCD on, jp $FF80.
 # gb_stub (HRAM): blue; wait ~0.8 s of steady A-released (= cart in and

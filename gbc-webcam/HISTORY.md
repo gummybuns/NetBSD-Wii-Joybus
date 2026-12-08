@@ -1,4 +1,7 @@
-# gbc_mbresp: development history
+# gbc-webcam: development history
+
+This project was developed as `webcam/gbc_mbresp` ("multiboot
+responder"); paths below use the old name.
 
 Notes from each iteration, in order, kept for reference: the multibooted
 GBA responder (v1-v2), the camera on a GBA (v3-v4, blocked: the camera
