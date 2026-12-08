@@ -1,0 +1,7 @@
+# build output / generated
+*.gbc
+*.lst
+gba/source/gb_code.h
+__pycache__/
+# experiments not committed
+linktest/
