@@ -23,28 +23,32 @@ The multiboot loader is the repo's `multiboot_helloworld/wii` tool.
 ## Dump with a GBA or GBA SP
 
 1. GBA off, **no cart**, DOL-011 plugged straight into the GBA and into
-   Wii port 4.
+   Wii port 1. (Another port: `/dev/gcport1`-`3` for ports 2-4, with `-d`
+   on both `multiboot` and `dump`.)
 2. On the Wii, in `multiboot_helloworld/wii`:
-   `./multiboot -d /dev/gcport3 -g ../../gbc-dumper/gba/gba_mb.gba`
+   `./multiboot -d /dev/gcport0 -g ../../gbc-dumper/gba/gba_mb.gba`
 3. GBA menu ("GBC CART DUMPER"): press **A**. The screen turns **blue**.
 4. Insert the cart. After about a second the screen turns **yellow**.
 5. Choose what to dump (below), then run `./dump` in `gbc-dumper/wii`.
 
 Some carts reset the console the moment they're inserted (Super Mario Land
 2, Wario Land, the GB Camera); you'll see the GBC boot logo and the game
-instead of yellow. They can't be dumped with a GBA.
+instead of yellow. They can't be dumped with a GBA. On a Game Boy Color,
+Super Mario Land 2 and Wario Land reset it too; the GB Camera doesn't.
 
 ## Dump with a Game Boy Color
 
 1. Connect GBC -> MGB-008 -> [GameCube-GBA link cable adapter](https://lectronz.com/products/gamecube-game-boy-advance-link-cable-adapter) -> DOL-011
-   -> Wii port 4. (The MGB-010 cable does not work with the adapter.)
+   -> Wii port 1. (The MGB-010 cable does not work with the adapter.)
 2. Start `gbc_dumper.gbc` from the flash cart (EverDrive). The screen turns
    **yellow**.
-3. Choose what to dump (below), then run `./dump` in `gbc-dumper/wii`.
+3. With the GBC still on, pull out the flash cart and insert the cart to
+   dump. The screen stays yellow; the dumper keeps running from the GBC's
+   own RAM.
+4. Choose what to dump (below), then run `./dump` in `gbc-dumper/wii`.
 
-As built, this dumps the cart the dumper runs from (the flash cart itself:
-title "GBCDUMPER", 32 KB, a good link test). Swapping in another cart while
-the screen is yellow has **not been tested**.
+Skipping step 3 dumps the flash cart itself (title "GBCDUMPER", 32 KB), a
+quick link test.
 
 ## ROM or save
 
@@ -79,7 +83,7 @@ Speed is about 2.7 KB/s: 32 KB in ~12 s, 1 MB in ~6.5 min, 2 MB in ~13 min.
 | MBC3 (with or without clock) | yes | RAM + clock |
 | MBC5 | yes | RAM |
 | MBC7 (Kirby Tilt 'n' Tumble) | yes | EEPROM |
-| GB Camera | untested (resets a GBA) | RAM (photos), untested |
+| GB Camera | GBC only (resets a GBA); dump not yet checked | RAM (photos), not yet checked |
 
 Save support for MBC2 and MBC7 is the least tested.
 
@@ -96,15 +100,20 @@ GBA SP, 2026-12-07:
 | Donkey Kong Land 2 | MBC1+RAM+battery ($03), 512 KB | OK |
 | Game & Watch Gallery 2 | MBC5+RAM+battery ($1B), 1 MB | OK |
 | Kirby Tilt 'n' Tumble | MBC7 + sensor + EEPROM ($22), 1 MB | OK, 378 s |
-| Super Mario Land 2 | MBC1+battery, 512 KB | console reboots on insertion |
-| Wario Land | MBC1+battery, 512 KB | console reboots on insertion |
-| GB Camera | MAC-GBD, 1 MB | console reboots on insertion |
+| Super Mario Land 2 | MBC1+battery, 512 KB | console reboots on insertion (GBC too) |
+| Wario Land | MBC1+battery, 512 KB | console reboots on insertion (GBC too) |
+| GB Camera | MAC-GBD, 1 MB | GBA reboots on insertion; a GBC doesn't |
 
 Real GBC, 2026-12-08: `gbc_dumper.gbc` dumps itself correctly (both
 checksums OK) over the MGB-008 chain. The GBA SP also dumps through that
 chain.
 
-Save dumps have not been checked against a known-good save yet.
+Save dump, 2026-12-08: Pokemon Red (MBC3+RAM+battery, 32 KB) - the game's
+own save checksum is correct and the save loads in VisualBoyAdvance
+(CONTINUE, same as on the cart).
+
+Real GBC, 2026-12-08: Pac-Man (MBC1, 64 KB), hot-swapped in on the yellow
+screen, dumps correctly and runs in VisualBoyAdvance.
 
 ## How it works
 

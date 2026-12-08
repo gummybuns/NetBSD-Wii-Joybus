@@ -14,7 +14,7 @@ instructions as a man page.
 
 - Game Boy Color with a flash cart (EverDrive) and the Game Boy Camera.
 - GBC -> MGB-008 link cable -> [GameCube-GBA link cable adapter](https://lectronz.com/products/gamecube-game-boy-advance-link-cable-adapter) -> DOL-011
-  -> Wii port 4. (The MGB-010 cable does not work with the adapter.)
+  -> Wii port 1 (another port: `frame -d /dev/gcport1`-`3`). (The MGB-010 cable does not work with the adapter.)
 - A GBA or GBA SP can't be used: inserting the camera resets it.
 
 ## Build
@@ -48,7 +48,7 @@ A tap is one step; holding a direction repeats.
 latest is written to `cam.pgm`, and a status line shows chunks received,
 seconds per picture, exposure, Vref and the shade counts. Options: `-o
 file` (instead of `cam.pgm`), `-q` (no drawing), `-s N` (stop after N
-seconds), `-d device` (default `/dev/gcport3`).
+seconds), `-d device` (default `/dev/gcport0`).
 
 **Record a video:** `./frame -r rec1`, stop with ^C. Copy `rec1` to a
 computer with ffmpeg and run:

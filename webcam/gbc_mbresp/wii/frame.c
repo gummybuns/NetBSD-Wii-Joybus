@@ -42,7 +42,7 @@
 
 #include "../../../wiishared/lib/gcport_ioctl.h"
 
-#define DEFAULT_DEV	"/dev/gcport3"
+#define DEFAULT_DEV	"/dev/gcport0"
 #define DELAY		50
 #define FRAME		3584
 #define NIMG		124	/* image chunks; chunk 124 = info */
@@ -184,7 +184,7 @@ main(int argc, char **argv)
 			return 1;
 		}
 	}
-	int fd = open(dev, O_RDWR);
+	int fd = open(dev, O_RDONLY);
 	if (fd < 0)
 		err(1, "%s", dev);
 

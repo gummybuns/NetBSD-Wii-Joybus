@@ -34,7 +34,7 @@ The options are as follows:
 .It Fl d Ar device
 The controller port the Game Boy is connected to.
 Defaults to
-.Pa /dev/gcport3 .
+.Pa /dev/gcport0 .
 .It Fl o Ar file
 Write the latest picture to
 .Ar file .
@@ -76,7 +76,7 @@ stops
 cleanly: the recording list is completed before it exits.
 .Sh HARDWARE
 GBC with a flash cart (an EverDrive), MGB-008 link cable, GameCube-GBA link
-cable adapter, DOL-011, Wii port 4, and the Game Boy Camera.
+cable adapter, DOL-011, Wii port 1, and the Game Boy Camera.
 The MGB-010 cable does not work with the adapter.
 .Pp
 A GBA or GBA SP cannot be used: inserting the Game Boy Camera resets it.
@@ -108,7 +108,7 @@ Streaming to the Wii; the GBC screen updates once per picture sent.
 .Ss Start the camera
 .Bl -enum
 .It
-Connect GBC, MGB-008, link cable adapter, DOL-011 and Wii port 4.
+Connect GBC, MGB-008, link cable adapter, DOL-011 and Wii port 1.
 .It
 Start
 .Pa gbc_webcam.gbc
@@ -201,9 +201,9 @@ Without such a rule,
 fails with
 .Dq Network is unreachable .
 .Sh FILES
-.Bl -tag -width "/dev/gcport3" -compact
-.It Pa /dev/gcport3
-default controller port (port 4)
+.Bl -tag -width "/dev/gcport0" -compact
+.It Pa /dev/gcport0
+default controller port (port 1)
 .It Pa cam.pgm
 default file for the latest picture
 .El

@@ -44,7 +44,7 @@
 
 #include "../../wiishared/lib/gcport_ioctl.h"
 
-#define DEFAULT_DEV	"/dev/gcport3"
+#define DEFAULT_DEV	"/dev/gcport0"
 #define REPLY		128
 #define NBYTES		32
 #define NDATA		28
@@ -238,7 +238,7 @@ main(int argc, char **argv)
 	}
 	if ((buf = calloc(1, MAXROM)) == NULL)
 		err(1, "calloc");
-	if ((fd = open(dev, O_RDWR)) < 0)
+	if ((fd = open(dev, O_RDONLY)) < 0)
 		err(1, "%s", dev);
 
 	if (sendpoll) {

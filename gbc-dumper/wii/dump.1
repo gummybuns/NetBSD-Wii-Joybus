@@ -40,7 +40,7 @@ The options are as follows:
 .It Fl d Ar device
 The controller port the Game Boy is connected to.
 Defaults to
-.Pa /dev/gcport3 .
+.Pa /dev/gcport0 .
 .It Fl o Ar file
 Write to
 .Ar file
@@ -89,11 +89,11 @@ can follow without re-inserting the cartridge.
 .Ss With a GBA
 .Bl -enum
 .It
-GBA off, no cartridge, DOL-011 plugged into the GBA and into Wii port 4.
+GBA off, no cartridge, DOL-011 plugged into the GBA and into Wii port 1.
 .It
 On the Wii, load the Game Boy code with the repository's multiboot tool
 .Pq Pa multiboot_helloworld/wii :
-.Dl ./multiboot -d /dev/gcport3 -g ../../gbc-dumper/gba/gba_mb.gba
+.Dl ./multiboot -d /dev/gcport0 -g ../../gbc-dumper/gba/gba_mb.gba
 .It
 On the GBA menu press A.
 The screen turns blue.
@@ -107,29 +107,32 @@ Press A (ROM, green) or B (save, magenta), then on the Wii run
 .Pp
 Some cartridges (Super Mario Land 2, Wario Land, the Game Boy Camera) reset
 a GBA when they are inserted; the GBC boot logo appears instead of yellow.
-Use a Game Boy Color for those.
+On a Game Boy Color, Super Mario Land 2 and Wario Land reset the console
+too; the Game Boy Camera does not, so it can be dumped there.
 .Ss With a Game Boy Color
 .Bl -enum
 .It
-Connect GBC, MGB-008, link cable adapter, DOL-011 and Wii port 4.
+Connect GBC, MGB-008, link cable adapter, DOL-011 and Wii port 1.
 .It
 Start
 .Pa gbc_dumper.gbc
 from the flash cart.
-The screen turns yellow; the cartridge dumped is the one in the slot.
+The screen turns yellow.
+.It
+With the GBC still on, pull out the flash cart and insert the cartridge
+to dump.
+The screen stays yellow; the dumper keeps running from the GBC's own RAM.
 .It
 Press A or B on the GBC, then run
 .Nm
 on the Wii.
 .El
 .Pp
-As built, this dumps the flash cart itself
+Skipping the swap dumps the flash cart itself
 (title
 .Dq GBCDUMPER ,
 32 KB),
-which makes a good link test.
-Swapping in another cartridge while the screen is yellow has not been
-tested.
+a quick link test.
 .Ss Output
 .Bd -literal -offset indent
 $ ./dump
@@ -148,15 +151,16 @@ carried data.
 Saves have no checksum: dump twice and compare with
 .Xr cmp 1 .
 .Sh FILES
-.Bl -tag -width "/dev/gcport3" -compact
-.It Pa /dev/gcport3
-default controller port (port 4)
+.Bl -tag -width "/dev/gcport0" -compact
+.It Pa /dev/gcport0
+default controller port (port 1)
 .El
 .Sh SEE ALSO
 .Xr cmp 1 ,
 .Xr frame 1
 .Sh BUGS
-Cartridges that reset the console when inserted cannot be dumped with a
-GBA or GBA SP.
+Cartridges that reset the console when inserted cannot be dumped.
+Super Mario Land 2 and Wario Land do so on every console tried, including
+the Game Boy Color; the Game Boy Camera only on the GBA and GB Pocket.
 .Pp
 MBC7 and MBC2 save support is the least tested.
