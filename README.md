@@ -23,5 +23,29 @@ Send messages to/from the gameboy
 
 https://github.com/user-attachments/assets/20626d87-c592-433a-9fab-a6adaeaa7d64
 
+## AI Projects
 
+All of the projects below here were written 100% by AI. I think it is worth having this disclaimer since the ones above (and the NetBSD Drivers) were written by me.
 
+## gbc-dumper
+
+Dumps ROM and SRAM data from a Gameboy / Gameboy Color Cartrdige onto the Wii.
+
+### Tested carts
+
+| Cart                   | Mapper / size                | Result                                        |
+| ---------------------- | ---------------------------- | --------------------------------------------- |
+| Tetris                 | ROM only, 32 KB              | ROM OK                                        |
+| Pac-Man                | MBC1, 64 KB                  | ROM OK (GBA SP, and on a GBC by hot-swap)     |
+| Pokemon Silver         | MBC3+RTC+battery, 2 MB       | ROM OK                                        |
+| Pokemon Red            | MBC3+battery, 1 MB           | ROM OK; save loads in VisualBoyAdvance        |
+| Donkey Kong Land 2     | MBC1+RAM+battery, 512 KB     | ROM OK                                        |
+| Game & Watch Gallery 2 | MBC5+RAM+battery, 1 MB       | ROM OK                                        |
+| Kirby Tilt 'n' Tumble  | MBC7 + sensor + EEPROM, 1 MB | ROM OK                                        |
+| Super Mario Land 2     | MBC1+battery, 512 KB         | resets the console on insertion (GBA and GBC) |
+| Wario Land             | MBC1+battery, 512 KB         | resets the console on insertion (GBA and GBC) |
+| GB Camera              | MAC-GBD, 1 MB                | resets a GBA; a GBC keeps running             |
+
+## gbc-webcam
+
+Using a Gameboy Color you can stream frames to the Wii!
