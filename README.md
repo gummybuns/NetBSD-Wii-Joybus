@@ -49,3 +49,11 @@ Dumps ROM and SRAM data from a Gameboy / Gameboy Color Cartrdige onto the Wii.
 ## gbc-webcam
 
 Using a Gameboy Color you can stream frames to the Wii!
+
+<img width="128" height="112" alt="dog" src="https://github.com/user-attachments/assets/69c22b09-94a7-49f3-88ea-596abf4b9575" />
+
+
+
+https://github.com/user-attachments/assets/a2ed8391-4f64-4151-8f3d-99f1472886fe
+
+
