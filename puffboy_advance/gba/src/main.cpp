@@ -7,7 +7,7 @@
 
 #include <string.h>
 
-#define ENTRIES_MAX 20
+#define ENTRIES_MAX 30
 
 #define BLOCK_MAX 1024
 #define PBA_BLOCKSHIFT (7) // CHANGE THIS with BLOCKSIZE 2^x = BLOCKSIZE
